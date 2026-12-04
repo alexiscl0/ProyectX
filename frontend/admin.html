@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración - ParkPro</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-warning-subtle sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand brand-parkpro" href="index.html">PARK<span>PRO</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdminPanel"
+              aria-controls="navAdminPanel" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navAdminPanel">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="admin.html">Panel admin</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Mi panel</a></li>
+          <li class="nav-item"><a class="nav-link" href="promos.html">Modalidades</a></li>
+        </ul>
+        <span class="navbar-text me-lg-3 mb-2 mb-lg-0" id="saludoUsuario"></span>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btnCerrarSesion">
+          <i class="bi bi-box-arrow-right me-1"></i>Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid px-3 px-lg-4 py-4 py-lg-5">
+    <div id="alerta" class="alert d-none" role="alert" aria-live="polite"></div>
+
+    <header class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <h1 class="h2 mb-1">Panel de administración</h1>
+        <p class="text-secondary mb-0">Gestiona usuarios, vehículos, reservas y tarifas de todo ParkPro.</p>
+      </div>
+      <span class="badge rounded-pill text-bg-warning fs-6">
+        <i class="bi bi-shield-lock-fill me-1"></i>Administrador
+      </span>
+    </header>
+
+    <section class="row g-3 mb-4" aria-label="Resumen general">
+      <div class="col-6 col-xl-3">
+        <div class="card summary-card h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="summary-icon bg-info-subtle text-info"><i class="bi bi-people-fill"></i></div>
+            <div>
+              <div class="text-secondary small">Usuarios</div>
+              <div class="h3 mb-0" id="resumenUsuarios">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="card summary-card h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="summary-icon bg-primary-subtle text-primary"><i class="bi bi-car-front-fill"></i></div>
+            <div>
+              <div class="text-secondary small">Vehículos</div>
+              <div class="h3 mb-0" id="resumenVehiculos">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="card summary-card h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="summary-icon bg-success-subtle text-success"><i class="bi bi-calendar-check-fill"></i></div>
+            <div>
+              <div class="text-secondary small">Reservas activas</div>
+              <div class="h3 mb-0" id="resumenReservas">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="card summary-card h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="summary-icon bg-warning-subtle text-warning"><i class="bi bi-cash-stack"></i></div>
+            <div>
+              <div class="text-secondary small">Ingresos reservados</div>
+              <div class="h3 mb-0" id="resumenIngresos">S/ 0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ul class="nav nav-pills flex-wrap gap-2 mb-3" id="adminTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tabUsuariosBtn" data-bs-toggle="pill"
+                data-bs-target="#tabUsuarios" type="button" role="tab" aria-controls="tabUsuarios"
+                aria-selected="true">
+          <i class="bi bi-people me-1"></i>Usuarios
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tabAdminVehiculosBtn" data-bs-toggle="pill"
+                data-bs-target="#tabAdminVehiculos" type="button" role="tab" aria-controls="tabAdminVehiculos"
+                aria-selected="false">
+          <i class="bi bi-car-front me-1"></i>Vehículos
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tabAdminReservasBtn" data-bs-toggle="pill"
+                data-bs-target="#tabAdminReservas" type="button" role="tab" aria-controls="tabAdminReservas"
+                aria-selected="false">
+          <i class="bi bi-calendar2-week me-1"></i>Reservas
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tabAdminPreciosBtn" data-bs-toggle="pill"
+                data-bs-target="#tabAdminPrecios" type="button" role="tab" aria-controls="tabAdminPrecios"
+                aria-selected="false">
+          <i class="bi bi-tags me-1"></i>Precios
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- Usuarios -->
+      <section class="tab-pane fade show active" id="tabUsuarios" role="tabpanel" aria-labelledby="tabUsuariosBtn">
+        <div class="card panel-card">
+          <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <h2 class="h5 mb-0">Usuarios registrados</h2>
+              <small class="text-secondary">Crear, editar y eliminar cuentas.</small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <input type="search" class="form-control form-control-sm search-input" id="buscarUsuarios"
+                     placeholder="Buscar por nombre, email o rol..." aria-label="Buscar usuarios">
+              <button type="button" class="btn btn-primary btn-sm" id="btnNuevoUsuario">
+                <i class="bi bi-person-plus me-1"></i>Nuevo usuario
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+              <caption class="visually-hidden">Listado de usuarios</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Nombre</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Teléfono</th>
+                  <th scope="col">Rol</th>
+                  <th scope="col">Registro</th>
+                  <th scope="col" class="text-end">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaAdminUsuarios"></tbody>
+            </table>
+          </div>
+          <div id="sinAdminUsuarios" class="text-center text-secondary py-5 d-none">
+            <i class="bi bi-people display-5 d-block mb-2"></i>No se encontraron usuarios.
+          </div>
+        </div>
+      </section>
+
+      <!-- Vehículos -->
+      <section class="tab-pane fade" id="tabAdminVehiculos" role="tabpanel" aria-labelledby="tabAdminVehiculosBtn">
+        <div class="card panel-card">
+          <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <h2 class="h5 mb-0">Todos los vehículos</h2>
+              <small class="text-secondary">Vehículos de todos los usuarios del sistema.</small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <input type="search" class="form-control form-control-sm search-input" id="buscarVehiculos"
+                     placeholder="Buscar por placa, marca o propietario..." aria-label="Buscar vehículos">
+              <button type="button" class="btn btn-primary btn-sm" id="btnNuevoVehiculo">
+                <i class="bi bi-plus-lg me-1"></i>Nuevo vehículo
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+              <caption class="visually-hidden">Listado general de vehículos</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Placa</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Vehículo</th>
+                  <th scope="col">Propietario</th>
+                  <th scope="col">Color</th>
+                  <th scope="col" class="text-end">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaAdminVehiculos"></tbody>
+            </table>
+          </div>
+          <div id="sinAdminVehiculos" class="text-center text-secondary py-5 d-none">
+            <i class="bi bi-car-front display-5 d-block mb-2"></i>No se encontraron vehículos.
+          </div>
+        </div>
+      </section>
+
+      <!-- Reservas -->
+      <section class="tab-pane fade" id="tabAdminReservas" role="tabpanel" aria-labelledby="tabAdminReservasBtn">
+        <div class="card panel-card">
+          <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <h2 class="h5 mb-0">Todas las reservas</h2>
+              <small class="text-secondary">El precio se calcula desde la tabla de tarifas.</small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <input type="search" class="form-control form-control-sm search-input" id="buscarReservas"
+                     placeholder="Buscar por código, usuario o placa..." aria-label="Buscar reservas">
+              <select class="form-select form-select-sm w-auto" id="filtroEstadoReserva"
+                      aria-label="Filtrar por estado">
+                <option value="">Todos los estados</option>
+                <option value="activa">Activas</option>
+                <option value="cancelada">Canceladas</option>
+                <option value="finalizada">Finalizadas</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" id="btnNuevaReserva">
+                <i class="bi bi-plus-lg me-1"></i>Nueva reserva
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+              <caption class="visually-hidden">Listado general de reservas</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Código</th>
+                  <th scope="col">Usuario</th>
+                  <th scope="col">Vehículo</th>
+                  <th scope="col">Modalidad</th>
+                  <th scope="col">Fechas</th>
+                  <th scope="col">Precio</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col" class="text-end">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaAdminReservas"></tbody>
+            </table>
+          </div>
+          <div id="sinAdminReservas" class="text-center text-secondary py-5 d-none">
+            <i class="bi bi-calendar2-x display-5 d-block mb-2"></i>No se encontraron reservas.
+          </div>
+        </div>
+      </section>
+
+      <!-- Precios -->
+      <section class="tab-pane fade" id="tabAdminPrecios" role="tabpanel" aria-labelledby="tabAdminPreciosBtn">
+        <div class="card panel-card">
+          <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <h2 class="h5 mb-0">Tarifas del sistema</h2>
+              <small class="text-secondary">Modificar un precio afecta a las nuevas reservas.</small>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnNuevoPrecio">
+              <i class="bi bi-plus-lg me-1"></i>Nuevo precio
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+              <caption class="visually-hidden">Tarifas por tipo de vehículo y modalidad</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Tipo de vehículo</th>
+                  <th scope="col">Modalidad</th>
+                  <th scope="col">Precio</th>
+                  <th scope="col" class="text-end">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaAdminPrecios"></tbody>
+            </table>
+          </div>
+          <div id="sinAdminPrecios" class="text-center text-secondary py-5 d-none">
+            <i class="bi bi-tags display-5 d-block mb-2"></i>No hay tarifas registradas.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-top border-secondary-subtle py-3 mt-4">
+    <div class="container-fluid px-3 px-lg-4 d-flex flex-wrap justify-content-between gap-2 text-secondary small">
+      <span>&copy; ParkPro 2025</span>
+      <span>Panel de administración · Node.js + Express + PostgreSQL</span>
+    </div>
+  </footer>
+
+  <!-- Modal Usuario -->
+  <div class="modal fade" id="modalAdminUsuario" tabindex="-1" aria-labelledby="tituloModalAdminUsuario" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="formAdminUsuario" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="tituloModalAdminUsuario">Nuevo usuario</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="adminUsuarioId">
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="adminUsuarioNombre" class="form-label">Nombre completo</label>
+                <input type="text" id="adminUsuarioNombre" class="form-control" minlength="3" required>
+              </div>
+              <div class="col-12">
+                <label for="adminUsuarioEmail" class="form-label">Correo electrónico</label>
+                <input type="email" id="adminUsuarioEmail" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label for="adminUsuarioPassword" class="form-label">Contraseña</label>
+                <input type="password" id="adminUsuarioPassword" class="form-control" minlength="6"
+                       autocomplete="new-password">
+                <div class="form-text" id="ayudaPasswordUsuario">Mínimo 6 caracteres.</div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminUsuarioTelefono" class="form-label">Teléfono</label>
+                <input type="text" id="adminUsuarioTelefono" class="form-control" maxlength="20">
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminUsuarioRol" class="form-label">Rol</label>
+                <select id="adminUsuarioRol" class="form-select" required>
+                  <option value="cliente">Cliente</option>
+                  <option value="admin">Administrador</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btnGuardarAdminUsuario">Guardar usuario</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Vehículo -->
+  <div class="modal fade" id="modalAdminVehiculo" tabindex="-1" aria-labelledby="tituloModalAdminVehiculo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="formAdminVehiculo" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="tituloModalAdminVehiculo">Nuevo vehículo</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="adminVehiculoId">
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="adminVehiculoUsuario" class="form-label">Propietario</label>
+                <select id="adminVehiculoUsuario" class="form-select" required></select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminVehiculoTipo" class="form-label">Tipo</label>
+                <select id="adminVehiculoTipo" class="form-select" required>
+                  <option value="auto">Auto</option>
+                  <option value="moto">Motocicleta</option>
+                  <option value="camion">Camión</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminVehiculoPlaca" class="form-label">Placa</label>
+                <input type="text" id="adminVehiculoPlaca" class="form-control text-uppercase"
+                       maxlength="20" required>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminVehiculoMarca" class="form-label">Marca</label>
+                <input type="text" id="adminVehiculoMarca" class="form-control" required>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminVehiculoModelo" class="form-label">Modelo</label>
+                <input type="text" id="adminVehiculoModelo" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label for="adminVehiculoColor" class="form-label">Color (opcional)</label>
+                <input type="text" id="adminVehiculoColor" class="form-control">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btnGuardarAdminVehiculo">Guardar vehículo</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Reserva -->
+  <div class="modal fade" id="modalAdminReserva" tabindex="-1" aria-labelledby="tituloModalAdminReserva" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="formAdminReserva" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="tituloModalAdminReserva">Nueva reserva</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="adminReservaId">
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <label for="adminReservaUsuario" class="form-label">Usuario</label>
+                <select id="adminReservaUsuario" class="form-select" required></select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminReservaVehiculo" class="form-label">Vehículo</label>
+                <select id="adminReservaVehiculo" class="form-select" required></select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminReservaTipo" class="form-label">Tipo de espacio</label>
+                <select id="adminReservaTipo" class="form-select" required>
+                  <option value="auto">Auto</option>
+                  <option value="moto">Motocicleta</option>
+                  <option value="camion">Camión</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminReservaModalidad" class="form-label">Modalidad</label>
+                <select id="adminReservaModalidad" class="form-select" required>
+                  <option value="diario">Diario</option>
+                  <option value="mensual">Mensual</option>
+                  <option value="anual">Anual</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminReservaInicio" class="form-label">Fecha de inicio</label>
+                <input type="date" id="adminReservaInicio" class="form-control" required>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminReservaFin" class="form-label">Fecha de fin</label>
+                <input type="date" id="adminReservaFin" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label for="adminReservaNotas" class="form-label">Notas (opcional)</label>
+                <textarea id="adminReservaNotas" class="form-control" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btnGuardarAdminReserva">Guardar reserva</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Precio -->
+  <div class="modal fade" id="modalAdminPrecio" tabindex="-1" aria-labelledby="tituloModalAdminPrecio" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="formAdminPrecio" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="tituloModalAdminPrecio">Nuevo precio</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="adminPrecioId">
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <label for="adminPrecioTipo" class="form-label">Tipo de vehículo</label>
+                <select id="adminPrecioTipo" class="form-select" required>
+                  <option value="auto">Auto</option>
+                  <option value="moto">Motocicleta</option>
+                  <option value="camion">Camión</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="adminPrecioModalidad" class="form-label">Modalidad</label>
+                <select id="adminPrecioModalidad" class="form-select" required>
+                  <option value="diario">Diario</option>
+                  <option value="mensual">Mensual</option>
+                  <option value="anual">Anual</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="adminPrecioValor" class="form-label">Precio (S/)</label>
+                <input type="number" id="adminPrecioValor" class="form-control" min="0" step="0.01" required>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btnGuardarAdminPrecio">Guardar precio</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

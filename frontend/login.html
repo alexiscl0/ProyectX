@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - ParkPro</title>
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/plan-flow.css">
+</head>
+<body>
+  <a href="index.html" class="back-button">Volver al inicio</a>
+
+  <div class="login-container">
+    <div class="login-header">
+      <div class="logo">PARKPRO</div>
+      <h1>Iniciar Sesión</h1>
+      <p>Ingresa a tu cuenta para continuar</p>
+    </div>
+
+    <div class="plan-seleccionado" id="planSeleccionado" hidden>
+      <span class="plan-seleccionado__badge">PLAN</span>
+      <div class="plan-seleccionado__text">
+        <strong id="planSeleccionadoNombre">Mensual</strong>
+        <small>Inicia sesión para completar tu reserva.</small>
+      </div>
+      <a class="plan-seleccionado__cambiar" href="promos.html">Cambiar</a>
+    </div>
+
+    <form class="login-form" id="formLogin">
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input 
+          type="email" 
+          id="correo" 
+          name="correo" 
+          placeholder="tu@email.com"
+          required 
+          autocomplete="email"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="contraseña">Contraseña</label>
+        <input 
+          type="password" 
+          id="contraseña" 
+          name="contraseña" 
+          placeholder="••••••••"
+          required 
+          minlength="6"
+          autocomplete="current-password"
+        >
+      </div>
+
+      <div class="form-options">
+        <div class="remember-me">
+          <input type="checkbox" id="remember" name="remember">
+          <label for="remember">Recordarme</label>
+        </div>
+        <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <button type="submit" class="btn-submit">Ingresar</button>
+    </form>
+
+    <div class="divider">
+      <span>o</span>
+    </div>
+
+    <div class="register-link">
+      <p>¿No tienes una cuenta? <a href="registro.html">Regístrate aquí</a></p>
+    </div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

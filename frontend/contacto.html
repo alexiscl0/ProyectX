@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacta con ParkPro: agentes disponibles para reservas, tarifas, pagos y soporte técnico.">
+  <title>Contacto - ParkPro</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <link rel="stylesheet" href="css/contacto.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">PARK<span>PRO</span></a>
+
+      <button type="button" class="nav-toggle" id="navToggle"
+              aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="promos.html">Modalidades</a>
+        <a href="preguntas.html">Preguntas frecuentes</a>
+        <a href="contacto.html" class="is-active" aria-current="page">Contacto</a>
+        <a href="login.html" class="nav-session js-session-link">Iniciar sesión</a>
+      </nav>
+
+      <a href="login.html" class="btn btn--ghost btn--sm header-session js-session-link">Iniciar sesión</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="index.html">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Contacto</span>
+        </nav>
+
+        <p class="eyebrow reveal">
+          <i class="fa-solid fa-headset" aria-hidden="true"></i>
+          Atención al cliente
+        </p>
+
+        <h1 class="reveal reveal--delay-1">
+          Hablemos de tu <span class="text-gradient">estacionamiento</span>
+        </h1>
+
+        <p class="lead reveal reveal--delay-2">
+          Elige un agente disponible y cuéntanos qué necesitas. Resolvemos dudas de
+          reservas, tarifas, pagos, acceso y soporte técnico.
+        </p>
+
+        <div class="hero-actions reveal reveal--delay-3">
+          <a href="#agentes" class="btn btn--primary">
+            <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+            Ver agentes disponibles
+          </a>
+          <a href="preguntas.html" class="btn btn--outline">
+            <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+            Preguntas frecuentes
+          </a>
+        </div>
+
+        <div class="hero-highlights reveal reveal--delay-3">
+          <span><i class="fa-regular fa-clock" aria-hidden="true"></i> Respuesta promedio en 2 min</span>
+          <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Emergencias 24/7</span>
+          <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Arequipa, Perú</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section agents-section" id="agentes" aria-labelledby="agentesTitulo">
+      <div class="container">
+        <div class="agents-head">
+          <div>
+            <p class="eyebrow">Equipo de soporte</p>
+            <h2 id="agentesTitulo">Agentes disponibles</h2>
+            <p>Elige a quién quieres escribir. Al seleccionarlo, el formulario se completará con su nombre.</p>
+          </div>
+
+          <div class="agents-live">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span role="status" aria-live="polite">
+              <strong id="agentsCount">3</strong>
+              <span id="agentsLabel">agentes disponibles</span>
+            </span>
+            <small id="agentsUpdated">Ahora</small>
+          </div>
+        </div>
+
+        <div class="agents-grid" id="agentsGrid">
+          <article class="agent-card" data-agent="valeria"
+                   data-name="Valeria Ríos" data-role="Reservas y tarifas"
+                   data-avatar="VR" data-short="Valeria"
+                   data-status-base="disponible" data-human="true">
+            <div class="agent-card__top">
+              <span class="agent-avatar agent-avatar--blue" aria-hidden="true">VR</span>
+              <span class="agent-status is-online" data-status>
+                <span class="agent-status__dot" aria-hidden="true"></span>
+                <span class="agent-status__text">Disponible</span>
+              </span>
+            </div>
+            <h3>Valeria Ríos</h3>
+            <p class="agent-role">Reservas y tarifas</p>
+            <ul class="agent-tags">
+              <li>Reservas</li>
+              <li>Tarifas</li>
+              <li>Modalidades</li>
+            </ul>
+            <p class="agent-time">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              Responde en ~1 min
+            </p>
+            <button type="button" class="btn btn--outline btn--block agent-select">
+              <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+              <span class="agent-select__text">Hablar con Valeria</span>
+            </button>
+          </article>
+
+          <article class="agent-card" data-agent="diego"
+                   data-name="Diego Salazar" data-role="Pagos y facturación"
+                   data-avatar="DS" data-short="Diego"
+                   data-status-base="disponible" data-human="true">
+            <div class="agent-card__top">
+              <span class="agent-avatar agent-avatar--teal" aria-hidden="true">DS</span>
+              <span class="agent-status is-online" data-status>
+                <span class="agent-status__dot" aria-hidden="true"></span>
+                <span class="agent-status__text">Disponible</span>
+              </span>
+            </div>
+            <h3>Diego Salazar</h3>
+            <p class="agent-role">Pagos y facturación</p>
+            <ul class="agent-tags">
+              <li>Pagos</li>
+              <li>Comprobantes</li>
+              <li>Reembolsos</li>
+            </ul>
+            <p class="agent-time">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              Responde en ~2 min
+            </p>
+            <button type="button" class="btn btn--outline btn--block agent-select">
+              <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+              <span class="agent-select__text">Hablar con Diego</span>
+            </button>
+          </article>
+
+          <article class="agent-card" data-agent="camila"
+                   data-name="Camila Torres" data-role="Soporte técnico"
+                   data-avatar="CT" data-short="Camila"
+                   data-status-base="ocupado" data-human="true">
+            <div class="agent-card__top">
+              <span class="agent-avatar agent-avatar--violet" aria-hidden="true">CT</span>
+              <span class="agent-status is-busy" data-status>
+                <span class="agent-status__dot" aria-hidden="true"></span>
+                <span class="agent-status__text">En llamada</span>
+              </span>
+            </div>
+            <h3>Camila Torres</h3>
+            <p class="agent-role">Soporte técnico</p>
+            <ul class="agent-tags">
+              <li>Acceso</li>
+              <li>Cuenta</li>
+              <li>Panel</li>
+            </ul>
+            <p class="agent-time">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              Responde en ~5 min
+            </p>
+            <button type="button" class="btn btn--outline btn--block agent-select">
+              <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+              <span class="agent-select__text">Dejar mensaje a Camila</span>
+            </button>
+          </article>
+
+          <article class="agent-card" data-agent="marco"
+                   data-name="Marco Álvarez" data-role="Empresas y flotas"
+                   data-avatar="MA" data-short="Marco"
+                   data-status-base="fuera" data-human="true">
+            <div class="agent-card__top">
+              <span class="agent-avatar agent-avatar--amber" aria-hidden="true">MA</span>
+              <span class="agent-status is-offline" data-status>
+                <span class="agent-status__dot" aria-hidden="true"></span>
+                <span class="agent-status__text">Fuera de línea</span>
+              </span>
+            </div>
+            <h3>Marco Álvarez</h3>
+            <p class="agent-role">Empresas y flotas</p>
+            <ul class="agent-tags">
+              <li>Flotas</li>
+              <li>Convenios</li>
+              <li>Facturación</li>
+            </ul>
+            <p class="agent-time">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              Responde en menos de 24 h
+            </p>
+            <button type="button" class="btn btn--outline btn--block agent-select">
+              <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+              <span class="agent-select__text">Dejar mensaje a Marco</span>
+            </button>
+          </article>
+
+          <article class="agent-card agent-card--bot" data-agent="parki"
+                   data-name="Parki" data-role="Asistente virtual"
+                   data-avatar="P" data-short="Parki"
+                   data-status-base="disponible" data-human="false">
+            <span class="agent-avatar agent-avatar--bot" aria-hidden="true">P</span>
+            <div class="agent-card__info">
+              <div class="agent-card__title">
+                <h3>Parki</h3>
+                <span class="agent-status is-online" data-status>
+                  <span class="agent-status__dot" aria-hidden="true"></span>
+                  <span class="agent-status__text">Disponible 24/7</span>
+                </span>
+              </div>
+              <p class="agent-role">Asistente virtual · Respuesta inmediata</p>
+              <ul class="agent-tags">
+                <li>Horarios</li>
+                <li>Tarifas</li>
+                <li>Cómo reservar</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn--primary agent-select">
+              <i class="fa-solid fa-robot" aria-hidden="true"></i>
+              <span class="agent-select__text">Hablar con Parki</span>
+            </button>
+          </article>
+        </div>
+
+        <p class="agents-note" id="agentsNote">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          Los agentes disponibles responden en pocos minutos. Si eliges uno ocupado,
+          tu mensaje queda en su cola de atención.
+        </p>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contacto" aria-labelledby="contactoTitulo">
+      <div class="container contact-layout">
+        <div class="contact-card">
+          <div class="contact-card__head">
+            <p class="eyebrow">Escríbenos</p>
+            <h2 id="contactoTitulo">Cuéntanos qué necesitas</h2>
+            <p>
+              Completa el formulario y te responderemos por correo. Si elegiste un agente,
+              su nombre se adjuntará automáticamente a tu solicitud.
+            </p>
+          </div>
+
+          <div class="agent-selected" id="agenteSeleccionado" hidden>
+            <span class="agent-selected__avatar" id="agenteSeleccionadoAvatar" aria-hidden="true">VR</span>
+            <div class="agent-selected__text">
+              <strong id="agenteSeleccionadoNombre">Valeria Ríos</strong>
+              <small id="agenteSeleccionadoRol">Reservas y tarifas</small>
+            </div>
+            <button type="button" class="agent-selected__clear" id="agenteSeleccionadoQuitar"
+                    aria-label="Quitar agente seleccionado">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <form id="formContacto" novalidate>
+            <input type="hidden" id="contactoAgente" name="agente" value="">
+
+            <div class="form-row">
+              <div class="field">
+                <label for="contactoNombre">Nombre completo</label>
+                <input type="text" id="contactoNombre" name="nombre" placeholder="Tu nombre"
+                       minlength="3" maxlength="100" autocomplete="name" required>
+                <small class="field-error" data-error-for="contactoNombre" hidden></small>
+              </div>
+
+              <div class="field">
+                <label for="contactoEmail">Correo electrónico</label>
+                <input type="email" id="contactoEmail" name="email" placeholder="tu@email.com"
+                       autocomplete="email" required>
+                <small class="field-error" data-error-for="contactoEmail" hidden></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="contactoTelefono">Teléfono <span>(opcional)</span></label>
+                <input type="tel" id="contactoTelefono" name="telefono" placeholder="+51 900 000 000"
+                       autocomplete="tel">
+              </div>
+
+              <div class="field">
+                <label for="contactoAsunto">Asunto</label>
+                <select id="contactoAsunto" name="asunto" required>
+                  <option value="">Selecciona un tema</option>
+                  <option value="reservas">Reservas y disponibilidad</option>
+                  <option value="tarifas">Tarifas y modalidades</option>
+                  <option value="pagos">Pagos y comprobantes</option>
+                  <option value="soporte">Soporte técnico</option>
+                  <option value="empresas">Empresas y flotas</option>
+                  <option value="otro">Otro</option>
+                </select>
+                <small class="field-error" data-error-for="contactoAsunto" hidden></small>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contactoMensaje">Mensaje</label>
+              <textarea id="contactoMensaje" name="mensaje" rows="5"
+                        placeholder="Cuéntanos qué necesitas con el mayor detalle posible..."
+                        minlength="10" maxlength="800" required></textarea>
+              <small class="field-error" data-error-for="contactoMensaje" hidden></small>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block" id="btnEnviarContacto">
+              <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+              Enviar mensaje
+            </button>
+
+            <p class="form-status" id="contactoEstado" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
+        <aside class="contact-aside" aria-label="Datos de contacto">
+          <div class="info-card">
+            <span class="info-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+            <div>
+              <h3>Teléfono</h3>
+              <a href="tel:+51900123456">+51 900 123 456</a>
+              <p>Lun-Sáb · 7:00 a 21:00</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+            <div>
+              <h3>Correo</h3>
+              <a href="mailto:soporte@parkpro.com">soporte@parkpro.com</a>
+              <p>Respuesta en menos de 24 h</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+            <div>
+              <h3>Oficina</h3>
+              <a href="https://maps.google.com/?q=Av.+Ejercito+123+Arequipa+Peru"
+                 target="_blank" rel="noopener">Av. Ejército 123, Arequipa</a>
+              <p>Atención presencial con cita</p>
+            </div>
+          </div>
+
+          <div class="info-card info-card--accent">
+            <span class="info-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <h3>Emergencias en cochera</h3>
+              <a href="tel:+51900123999">+51 900 123 999</a>
+              <p>Atención 24/7, todos los días</p>
+            </div>
+          </div>
+
+          <div class="aside-cta">
+            <h3>¿Tienes una duda rápida?</h3>
+            <p>Revisa las respuestas sobre reservas, tarifas, seguridad y tu cuenta.</p>
+            <a href="preguntas.html" class="btn btn--outline btn--sm">
+              Ver preguntas frecuentes
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand--sm" href="index.html">PARK<span>PRO</span></a>
+      <p>&copy; 2025 ParkPro. Estacionamiento seguro, moderno y accesible.</p>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="promos.html">Modalidades</a>
+        <a href="preguntas.html">Preguntas frecuentes</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="login.html">Iniciar sesión</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/paginas.js"></script>
+  <script src="js/contacto.js"></script>
+</body>
+</html>

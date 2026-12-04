@@ -1,0 +1,31 @@
+.search-input {
+  min-width: 240px;
+}
+
+@media (max-width: 575.98px) {
+  .search-input {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+.table-responsive {
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.table-responsive thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #11151c;
+}
+
+.table-responsive thead th::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: 1px solid var(--parkpro-border);
+}

@@ -1,0 +1,122 @@
+:root {
+  --parkpro-bg: #0b0d10;
+  --parkpro-surface: #11151c;
+  --parkpro-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(13, 110, 253, 0.18), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(25, 135, 84, 0.12), transparent 40%),
+    var(--parkpro-bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.brand-parkpro {
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.brand-parkpro span {
+  color: #0d6efd;
+}
+
+.summary-card,
+.panel-card {
+  background: var(--parkpro-surface);
+  border: 1px solid var(--parkpro-border);
+  border-radius: 1rem;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+}
+
+.summary-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.75rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex: 0 0 auto;
+}
+
+.panel-card .card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--parkpro-border);
+  padding: 1rem 1.25rem;
+}
+
+.table-dark {
+  --bs-table-bg: transparent;
+  --bs-table-border-color: rgba(255, 255, 255, 0.06);
+}
+
+.table > :not(caption) > * > * {
+  padding: 0.85rem 1rem;
+}
+
+.table thead th {
+  color: #9aa6b5;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+code {
+  color: #7db7ff;
+}
+
+.nav-pills .nav-link {
+  color: #c7cdd6;
+  border: 1px solid var(--parkpro-border);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+}
+
+.nav-pills .nav-link:hover {
+  color: #fff;
+  border-color: rgba(13, 110, 253, 0.5);
+}
+
+.nav-pills .nav-link.active {
+  background: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.form-control,
+.form-select {
+  background: #0b0f15;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.form-control::placeholder {
+  color: #6c7787;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: #0b0f15;
+  color: #fff;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.modal-content {
+  background: var(--parkpro-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--parkpro-border);
+}
+
+.navbar {
+  backdrop-filter: blur(14px);
+  background-color: rgba(10, 12, 16, 0.88) !important;
+}
+
+.alert {
+  border-radius: 0.75rem;
+}
