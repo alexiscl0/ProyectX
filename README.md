@@ -31,6 +31,7 @@ Los estacionamientos suelen gestionar sus reservas y tarifas de forma manual, lo
 - CRUD de **precios/tarifas** (rol administrador).
 - **Panel de administración** con Bootstrap: gestión de usuarios, vehículos, reservas y precios de todo el sistema, con búsqueda, filtros y resumen de ingresos.
 - Panel de usuario con Bootstrap: resumen, tablas, modales y mensajes de error.
+- **Página principal rediseñada:** hero original con logo animado, sección "Somos ParkPro" con cifras animadas, seis ventajas con iconos, tarjetas de modalidades con precios dinámicos, guía de tres pasos, CTA final y footer completo.
 - Páginas públicas de **modalidades**, **preguntas frecuentes** y **contacto** rediseñadas con el mismo lenguaje visual: tarjetas de vidrio, navegación responsive, buscador de preguntas y acordeón accesible.
 - **Contacto con agentes disponibles:** tarjetas de agentes con estado en vivo (disponible, en llamada o fuera de línea), especialidad y tiempo de respuesta. Al elegir un agente, el formulario lo adjunta automáticamente a la solicitud.
 - **Flujo de selección de plan:** Modalidades → registro o login → reserva con la modalidad y las fechas ya sugeridas.

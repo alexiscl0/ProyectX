@@ -190,7 +190,7 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-document.querySelectorAll('#somos-parkpro, #ventajas, #modalidades').forEach(section => {
+document.querySelectorAll('#somos-parkpro, #ventajas, #modalidades, #como-funciona, .cta-final').forEach(section => {
     section.classList.add('fade-up');
     observer.observe(section);
 });
@@ -219,46 +219,50 @@ if (titleElement) {
     }, 300);
 }
 
-// CONTADOR ANIMADO para las ventajas
-function createStatsCounter() {
-    const stats = [
-        { value: 500, suffix: '+', label: 'Clientes Satisfechos' },
-        { value: 24, suffix: '/7', label: 'Atención Continua' },
-        { value: 100, suffix: '%', label: 'Seguridad Garantizada' }
-    ];
+// CONTADOR ANIMADO para las cifras de ParkPro
+function animateCounter(element) {
+    const target = Number(element.dataset.contador);
+    const suffix = element.dataset.sufijo || '';
+
+    if (!Number.isFinite(target)) {
+        return;
+    }
+
+    const duration = 1200;
+    const start = performance.now();
+
+    const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        element.textContent = `${Math.round(target * eased)}${suffix}`;
+
+        if (progress < 1) {
+            requestAnimationFrame(step);
+        }
+    };
+
+    requestAnimationFrame(step);
 }
 
-// EFECTO HOVER MEJORADO en modalidades
-document.querySelectorAll('.modalidad').forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-10px) scale(1.02)';
-    });
-    
-    card.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0) scale(1)';
-    });
-});
+function createStatsCounter() {
+    const contadores = document.querySelectorAll('[data-contador]');
+    if (contadores.length === 0) {
+        return;
+    }
 
-// EFECTO 3D en las cards de modalidades
-document.querySelectorAll('.modalidad').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-        
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
-    });
-    
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
-    });
-});
+    const statsObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.4 });
+
+    contadores.forEach(contador => statsObserver.observe(contador));
+}
+
+createStatsCounter();
 
 // Particulas de fondo
 function createParticles() {
