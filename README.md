@@ -26,11 +26,11 @@ Los estacionamientos suelen gestionar sus reservas y tarifas de forma manual, lo
 - Registro e inicio de sesión de usuarios con contraseña cifrada (bcrypt).
 - CRUD de **usuarios** (API).
 - CRUD de **vehículos** por usuario.
-- CRUD de **reservas** con cálculo automático del precio según tipo de vehículo y modalidad.
+- CRUD de **reservas** con cálculo automático del precio total: la tarifa (diaria, mensual o anual) se multiplica por los periodos completos de la reserva.
 - Cancelación de reservas (cambio de estado) sin borrar el historial.
 - CRUD de **precios/tarifas** (rol administrador).
 - **Panel de administración** con Bootstrap: gestión de usuarios, vehículos, reservas y precios de todo el sistema, con búsqueda, filtros y resumen de ingresos.
-- Panel de usuario con Bootstrap: resumen, tablas, modales y mensajes de error.
+- Panel de usuario con Bootstrap: resumen, tablas, modales, mensajes de error y **resumen de precio en vivo** (tarifa × días, meses o años) al crear o editar una reserva.
 - **Página principal rediseñada:** hero original con logo animado, sección "Somos ParkPro" con cifras animadas, seis ventajas con iconos, tarjetas de modalidades con precios dinámicos, guía de tres pasos, CTA final y footer completo.
 - Páginas públicas de **modalidades**, **preguntas frecuentes** y **contacto** rediseñadas con el mismo lenguaje visual: tarjetas de vidrio, navegación responsive, buscador de preguntas y acordeón accesible.
 - **Contacto con agentes disponibles:** tarjetas de agentes con estado en vivo (disponible, en llamada o fuera de línea), especialidad y tiempo de respuesta. Al elegir un agente, el formulario lo adjunta automáticamente a la solicitud.
@@ -287,6 +287,16 @@ Base: `http://localhost:5000/api`
 | POST | `/reservas` | Crear reserva (precio automático) |
 | PUT / PATCH | `/reservas/:id` | Actualizar reserva o estado |
 | DELETE | `/reservas/:id` | Eliminar reserva |
+
+**Cálculo del precio:** el backend toma la tarifa de la tabla `precios` según `tipo_vehiculo` y `modalidad` y la multiplica por los periodos completos de la reserva:
+
+| Modalidad | Periodo | Ejemplo |
+|-----------|---------|---------|
+| Diario | 1 día | 5 días × S/ 10 = S/ 50 |
+| Mensual | 30 días | 60 días → 2 meses × S/ 150 = S/ 300 |
+| Anual | 365 días | 730 días → 2 años × S/ 1500 = S/ 3000 |
+
+Una reserva que no completa un periodo paga como mínimo un periodo. Para evitar cobros extra por diferencias de calendario (meses de 31 días o años bisiestos), se tolera **un día de gracia** antes de sumar otro periodo. El precio nunca se toma del cliente: se recalcula en el backend al crear o actualizar la reserva. En **Mi panel** el modal muestra la tarifa, la duración y el total estimado en vivo antes de guardar.
 
 ### Precios
 

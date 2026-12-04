@@ -64,6 +64,57 @@
     return { inicio: fechaISO(hoy), fin: fechaISO(fin) };
   };
 
+  // Duración nominal de cada modalidad, igual que en el backend.
+  const DURACION_MODALIDAD = { diario: 1, mensual: 30, anual: 365 };
+  const PERIODO_LABEL = { diario: 'día', mensual: 'mes', anual: 'año' };
+  const MS_POR_DIA = 24 * 60 * 60 * 1000;
+
+  const plural = (cantidad, singular, plural_) =>
+    `${cantidad} ${cantidad === 1 ? singular : plural_}`;
+
+  // Refleja en el modal cómo se multiplica la tarifa según la modalidad.
+  const actualizarResumenPrecio = () => {
+    const tarifaEl = $('resumenPrecioTarifa');
+    if (!tarifaEl) return;
+
+    const tipo = $('reservaTipo').value;
+    const modalidad = $('reservaModalidad').value;
+    const inicio = $('reservaInicio').value;
+    const fin = $('reservaFin').value;
+
+    const reiniciar = () => {
+      $('resumenPrecioPeriodo').textContent = '';
+      tarifaEl.textContent = '—';
+      $('resumenPrecioDuracion').textContent = '—';
+      $('resumenPrecioTotal').textContent = '—';
+    };
+
+    const precio = estado.precios.find(
+      (item) => item.tipo_vehiculo === tipo && item.modalidad === modalidad,
+    );
+
+    if (!precio || !inicio || !fin) {
+      reiniciar();
+      return;
+    }
+
+    const duracion = DURACION_MODALIDAD[modalidad] || 1;
+    const dias = Math.max(0, Math.round((Date.parse(fin) - Date.parse(inicio)) / MS_POR_DIA));
+    const periodosCompletos = Math.floor(dias / duracion);
+    const resto = dias % duracion;
+    const periodos = Math.max(1, periodosCompletos + (resto > 1 ? 1 : 0));
+    const diasMostrados = Math.max(1, dias);
+    const total = Number(precio.precio) * periodos;
+
+    $('resumenPrecioPeriodo').textContent = `(${PERIODO_LABEL[modalidad]})`;
+    tarifaEl.textContent = `${formatoMoneda(precio.precio)} / ${PERIODO_LABEL[modalidad]}`;
+    $('resumenPrecioDuracion').textContent =
+      modalidad === 'diario'
+        ? plural(diasMostrados, 'día', 'días')
+        : `${plural(periodos, PERIODO_LABEL[modalidad], modalidad === 'mensual' ? 'meses' : 'años')} (${plural(diasMostrados, 'día', 'días')})`;
+    $('resumenPrecioTotal').textContent = formatoMoneda(total);
+  };
+
   const mostrarAlerta = (mensaje, tipo = 'success') => {
     const alerta = $('alerta');
     if (!alerta) return;
@@ -291,6 +342,7 @@
     if (vehiculo) {
       $('reservaTipo').value = vehiculo.tipo;
     }
+    actualizarResumenPrecio();
   };
 
   const limpiarPlanDeURL = () => {
@@ -339,6 +391,7 @@
     }
 
     bootstrap.Modal.getOrCreateInstance($('modalReserva')).show();
+    actualizarResumenPrecio();
   };
 
   const aplicarPlanPendiente = () => {
@@ -502,7 +555,7 @@
         await API.put(`/reservas/${id}`, payload);
         mostrarAlerta('Reserva actualizada correctamente.');
       } else {
-        await API.post('/reservas', payload);
+        const creada = await API.post('/reservas', payload);
         planPendiente = null;
         limpiarPlanDeURL();
 
@@ -510,7 +563,7 @@
         if (aviso) aviso.classList.add('d-none');
 
         mostrarAlerta(
-          `Reserva creada con la modalidad ${MODALIDAD_LABEL[payload.modalidad] || payload.modalidad}.`,
+          `Reserva creada con la modalidad ${MODALIDAD_LABEL[payload.modalidad] || payload.modalidad}. Total: ${formatoMoneda(creada.precio)}.`,
         );
       }
 
@@ -660,6 +713,10 @@
     $('tablaPrecios').addEventListener('click', manejarAccionPrecio);
 
     $('reservaVehiculo').addEventListener('change', sincronizarTipoVehiculo);
+    $('reservaTipo').addEventListener('change', actualizarResumenPrecio);
+    $('reservaModalidad').addEventListener('change', actualizarResumenPrecio);
+    $('reservaInicio').addEventListener('input', actualizarResumenPrecio);
+    $('reservaFin').addEventListener('input', actualizarResumenPrecio);
 
     // Permite abrir una pestaña concreta desde enlaces como dashboard.html#tabReservas
     const hash = window.location.hash;

@@ -14,6 +14,46 @@ import {
   TIPOS_VEHICULO,
 } from '../utils/validators.js';
 
+// Duración nominal de cada modalidad, en días.
+// La reserva se cobra por periodos completos: 1 día, 30 días o 365 días.
+const DIAS_POR_MODALIDAD = { diario: 1, mensual: 30, anual: 365 };
+const MS_POR_DIA = 24 * 60 * 60 * 1000;
+
+/**
+ * Calcula el precio total de una reserva.
+ * - Diario: tarifa diaria × días de reserva.
+ * - Mensual: tarifa mensual × periodos de 30 días.
+ * - Anual: tarifa anual × periodos de 365 días.
+ * Una reserva de menos de un periodo completo paga como mínimo un periodo.
+ */
+export const calcularPrecioReserva = (
+  precioBase,
+  modalidad,
+  fechaInicio,
+  fechaFin,
+) => {
+  const duracion = DIAS_POR_MODALIDAD[modalidad];
+  if (!duracion) {
+    throw ApiError.badRequest(`Modalidad inválida: ${modalidad}`);
+  }
+
+  const aMilisegundos = (valor) =>
+    valor instanceof Date ? valor.getTime() : Date.parse(valor);
+
+  const inicio = aMilisegundos(fechaInicio);
+  const fin = aMilisegundos(fechaFin);
+  const dias = Math.max(0, Math.round((fin - inicio) / MS_POR_DIA));
+  // Periodos completos + un día de gracia, para que un mes de 31 días o un
+  // año bisiesto no cobren un periodo adicional.
+  const periodosCompletos = Math.floor(dias / duracion);
+  const resto = dias % duracion;
+  const unidades = Math.max(1, periodosCompletos + (resto > 1 ? 1 : 0));
+  const base = Number(precioBase);
+  const total = Number((base * unidades).toFixed(2));
+
+  return { dias, unidades, precioBase: base, total };
+};
+
 const generarCodigo = async () => {
   for (let intento = 0; intento < 10; intento += 1) {
     const codigo = `PKP-${randomInt(10000, 100000)}`;
@@ -105,7 +145,13 @@ export const crear = async (body = {}) => {
   const tipo = assertEnum(body.tipo_espacio, TIPOS_VEHICULO, 'tipo_espacio');
   const modalidad = assertEnum(body.modalidad, MODALIDADES, 'modalidad');
   const { inicio, fin } = validarFechas(body.fecha_inicio, body.fecha_fin);
-  const precio = await obtenerPrecio(tipo, modalidad);
+  const precioBase = await obtenerPrecio(tipo, modalidad);
+  const { total: precio } = calcularPrecioReserva(
+    precioBase,
+    modalidad,
+    inicio,
+    fin,
+  );
   const codigo = await generarCodigo();
 
   return reservasRepository.create({
@@ -168,10 +214,26 @@ export const actualizar = async (idValue, body = {}) => {
   }
 
   // El precio siempre se calcula desde la tabla de precios, nunca desde el cliente.
-  const tipo = cambios.tipo_espacio ?? actual.tipo_espacio;
-  const modalidad = cambios.modalidad ?? actual.modalidad;
-  if (cambios.tipo_espacio !== undefined || cambios.modalidad !== undefined) {
-    cambios.precio = await obtenerPrecio(tipo, modalidad);
+  // Se recalcula si cambia el tipo, la modalidad o cualquiera de las fechas.
+  const cambioTarifa =
+    cambios.tipo_espacio !== undefined ||
+    cambios.modalidad !== undefined ||
+    cambios.fecha_inicio !== undefined ||
+    cambios.fecha_fin !== undefined;
+
+  if (cambioTarifa) {
+    const tipo = cambios.tipo_espacio ?? actual.tipo_espacio;
+    const modalidad = cambios.modalidad ?? actual.modalidad;
+    const inicio = cambios.fecha_inicio ?? actual.fecha_inicio;
+    const fin = cambios.fecha_fin ?? actual.fecha_fin;
+    const precioBase = await obtenerPrecio(tipo, modalidad);
+
+    cambios.precio = calcularPrecioReserva(
+      precioBase,
+      modalidad,
+      inicio,
+      fin,
+    ).total;
   }
 
   return reservasRepository.update(id, cambios);
