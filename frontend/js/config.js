@@ -7,4 +7,4 @@
  * En producción (Render, Railway, etc.) descomenta la siguiente línea
  * y coloca la URL pública de tu backend:
  */
-// window.PARKPRO_API_URL = 'https://tu-backend.onrender.com/api';
+window.PARKPRO_API_URL = 'https://parkpro-api.onrender.com/api';
