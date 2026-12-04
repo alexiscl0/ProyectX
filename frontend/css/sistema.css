@@ -174,7 +174,7 @@ main {
   justify-content: center;
   width: 100vh;
   margin-left: 10%;
-  margin-top: 3rem;
+  margin-top: 15rem;
 }
 
 /*Hero*/
@@ -370,6 +370,7 @@ main {
 /*Somos Parkpro*/
 
 #somos-parkpro {
+  margin: 300px 0;
   position: relative;
   padding: clamp(2rem, 4vw, 3.5rem);
   border-radius: 30px;
